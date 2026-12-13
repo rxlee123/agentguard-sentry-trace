@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AgentGuard trace report</title>
+<style>
+ body { font: 15px/1.5 -apple-system, Segoe UI, Roboto, sans-serif; margin: 32px auto; max-width: 880px; color: #1a1a1a; }
+ h1 { font-size: 22px; margin-bottom: 4px; }
+ .sub { color: #666; margin-top: 0; }
+ table { border-collapse: collapse; width: 100%; margin: 18px 0; }
+ th, td { border-bottom: 1px solid #e5e5e5; padding: 6px 8px; text-align: left; }
+ th { background: #fafafa; font-weight: 600; }
+ td.num { text-align: right; font-variant-numeric: tabular-nums; }
+ .good { color: #0a7d32; font-weight: 600; }
+ .bad { color: #b3261e; font-weight: 600; }
+ code { background: #f4f4f5; padding: 1px 4px; border-radius: 3px; }
+ ul { padding-left: 20px; }
+ .waterfall-row { display: grid; grid-template-columns: 80px 1fr; gap: 12px; align-items: center; margin: 8px 0; }
+ .waterfall-track { position: relative; height: 24px; background: #f1f5f9; border-radius: 4px; }
+ .waterfall-bar { height: 100%; min-width: 4px; background: #d97706; border-radius: 4px; }
+ .waterfall-bar.fixed { background: #16845b; }
+</style>
+</head>
+<body>
+<h1>AgentGuard trace report</h1>
+<p class="sub">Audit of <code>support-copilot-mcp</code> &middot; model <code>mock-mini</code> &middot; conversation <code>audit-e7dd6536bdb3</code></p>
+<h2>Before vs. after</h2>
+<table>
+<tr><th>Metric</th><th>buggy</th><th>fixed</th><th>delta</th><th>reduction</th></tr>
+<tr><td>input_tokens</td><td class="num bad">3863.0</td><td class="num">278.0</td><td class="num">3585.0</td><td class="num good">92.8%</td></tr>
+<tr><td>output_tokens</td><td class="num bad">156.0</td><td class="num">78.0</td><td class="num">78.0</td><td class="num good">50.0%</td></tr>
+<tr><td>total_tokens</td><td class="num bad">4019.0</td><td class="num">356.0</td><td class="num">3663.0</td><td class="num good">91.1%</td></tr>
+<tr><td>cost_usd</td><td class="num bad">0.000673</td><td class="num">8.8e-05</td><td class="num">0.000585</td><td class="num good">86.9%</td></tr>
+<tr><td>latency_ms</td><td class="num bad">1284.13</td><td class="num">0.49</td><td class="num">1283.64</td><td class="num good">100.0%</td></tr>
+<tr><td>retries</td><td class="num bad">40.0</td><td class="num">0.0</td><td class="num">40.0</td><td class="num good">100.0%</td></tr>
+<tr><td>tool_calls</td><td class="num bad">48.0</td><td class="num">4.0</td><td class="num">44.0</td><td class="num good">91.7%</td></tr>
+</table>
+<h2>Trace waterfall</h2>
+<p>Relative end-to-end timeline (bar width scaled to each run's measured latency).</p>
+<div class="waterfall-row"><strong>Before</strong><div class="waterfall-track"><div class="waterfall-bar" style="width:100%"></div></div></div>
+<div class="waterfall-row"><strong>After</strong><div class="waterfall-track"><div class="waterfall-bar fixed" style="width:1%"></div></div></div>
+<h2>What the traces showed (buggy run)</h2>
+<ul><li>retry_storm:search_tickets attempt 1 on non-retryable schema drift</li><li>retry_storm:search_tickets attempt 2 on non-retryable schema drift</li><li>retry_storm:search_tickets attempt 3 on non-retryable schema drift</li><li>retry_storm:search_tickets attempt 4 on non-retryable schema drift</li><li>retry_storm:search_tickets attempt 5 on non-retryable schema drift</li><li>fallback_after_retries:search_tickets</li><li>schema_drift:search_tickets missing=[] type_mismatch=[&#x27;limit&#x27;]</li><li>retry_storm:get_customer attempt 1 on non-retryable schema drift</li><li>retry_storm:get_customer attempt 2 on non-retryable schema drift</li><li>retry_storm:get_customer attempt 3 on non-retryable schema drift</li><li>retry_storm:get_customer attempt 4 on non-retryable schema drift</li><li>retry_storm:get_customer attempt 5 on non-retryable schema drift</li><li>fallback_after_retries:get_customer</li><li>schema_drift:get_customer missing=[] type_mismatch=[&#x27;customer_id&#x27;]</li><li>retry_storm:summarise_thread attempt 1 on non-retryable schema drift</li><li>retry_storm:summarise_thread attempt 2 on non-retryable schema drift</li><li>retry_storm:summarise_thread attempt 3 on non-retryable schema drift</li><li>retry_storm:summarise_thread attempt 4 on non-retryable schema drift</li><li>retry_storm:summarise_thread attempt 5 on non-retryable schema drift</li><li>fallback_after_retries:summarise_thread</li><li>schema_drift:summarise_thread missing=[&#x27;max_words&#x27;] type_mismatch=[]</li><li>retry_storm:post_reply attempt 1 on non-retryable schema drift</li><li>retry_storm:post_reply attempt 2 on non-retryable schema drift</li><li>retry_storm:post_reply attempt 3 on non-retryable schema drift</li><li>retry_storm:post_reply attempt 4 on non-retryable schema drift</li><li>retry_storm:post_reply attempt 5 on non-retryable schema drift</li><li>fallback_after_retries:post_reply</li><li>schema_drift:post_reply missing=[] type_mismatch=[]</li><li>tool_loop:search_tickets audited 2x in one run</li><li>retry_storm:search_tickets attempt 1 on non-retryable schema drift</li><li>retry_storm:search_tickets attempt 2 on non-retryable schema drift</li><li>retry_storm:search_tickets attempt 3 on non-retryable schema drift</li><li>retry_storm:search_tickets attempt 4 on non-retryable schema drift</li><li>retry_storm:search_tickets attempt 5 on non-retryable schema drift</li><li>fallback_after_retries:search_tickets</li><li>schema_drift:search_tickets missing=[] type_mismatch=[&#x27;limit&#x27;]</li><li>tool_loop:get_customer audited 2x in one run</li><li>retry_storm:get_customer attempt 1 on non-retryable schema drift</li><li>retry_storm:get_customer attempt 2 on non-retryable schema drift</li><li>retry_storm:get_customer attempt 3 on non-retryable schema drift</li><li>retry_storm:get_customer attempt 4 on non-retryable schema drift</li><li>retry_storm:get_customer attempt 5 on non-retryable schema drift</li><li>fallback_after_retries:get_customer</li><li>schema_drift:get_customer missing=[] type_mismatch=[&#x27;customer_id&#x27;]</li><li>tool_loop:summarise_thread audited 2x in one run</li><li>retry_storm:summarise_thread attempt 1 on non-retryable schema drift</li><li>retry_storm:summarise_thread attempt 2 on non-retryable schema drift</li><li>retry_storm:summarise_thread attempt 3 on non-retryable schema drift</li><li>retry_storm:summarise_thread attempt 4 on non-retryable schema drift</li><li>retry_storm:summarise_thread attempt 5 on non-retryable schema drift</li><li>fallback_after_retries:summarise_thread</li><li>schema_drift:summarise_thread missing=[&#x27;max_words&#x27;] type_mismatch=[]</li><li>tool_loop:post_reply audited 2x in one run</li><li>retry_storm:post_reply attempt 1 on non-retryable schema drift</li><li>retry_storm:post_reply attempt 2 on non-retryable schema drift</li><li>retry_storm:post_reply attempt 3 on non-retryable schema drift</li><li>retry_storm:post_reply attempt 4 on non-retryable schema drift</li><li>retry_storm:post_reply attempt 5 on non-retryable schema drift</li><li>fallback_after_retries:post_reply</li><li>schema_drift:post_reply missing=[] type_mismatch=[]</li></ul>
+<h2>Fixed run</h2>
+<ul><li>schema_drift:search_tickets missing=[] type_mismatch=[&#x27;limit&#x27;]</li><li>schema_drift:get_customer missing=[] type_mismatch=[&#x27;customer_id&#x27;]</li><li>schema_drift:summarise_thread missing=[&#x27;max_words&#x27;] type_mismatch=[]</li><li>schema_drift:post_reply missing=[] type_mismatch=[]</li></ul>
+<h2>Per-tool audits</h2>
+<table>
+<tr><th>tool</th><th>attempts (buggy)</th><th>attempts (fixed)</th><th>drift</th><th>repaired</th></tr>
+<tr><td>get_customer</td><td class="num">6</td><td class="num">1</td><td>yes</td><td class="num">1</td></tr>
+<tr><td>post_reply</td><td class="num">6</td><td class="num">1</td><td>yes</td><td class="num">0</td></tr>
+<tr><td>search_tickets</td><td class="num">6</td><td class="num">1</td><td>yes</td><td class="num">1</td></tr>
+<tr><td>summarise_thread</td><td class="num">6</td><td class="num">1</td><td>yes</td><td class="num">1</td></tr>
+</table>
+</body>
+</html>

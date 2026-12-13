@@ -1,0 +1,83 @@
+{
+  "name": "support-copilot-mcp",
+  "vendor": "acme-internal",
+  "tools": [
+    {
+      "name": "search_tickets",
+      "description": "full-text search over support tickets",
+      "schema": {
+        "required": ["query", "limit"],
+        "properties": {
+          "query": {"type": "string"},
+          "limit": {"type": "integer", "default": 10}
+        }
+      }
+    },
+    {
+      "name": "get_customer",
+      "description": "fetch a customer record by id",
+      "schema": {
+        "required": ["customer_id"],
+        "properties": {
+          "customer_id": {"type": "string"},
+          "include_billing": {"type": "boolean", "default": false}
+        }
+      }
+    },
+    {
+      "name": "summarise_thread",
+      "description": "summarise a ticket thread",
+      "schema": {
+        "required": ["thread_id", "max_words"],
+        "properties": {
+          "thread_id": {"type": "string"},
+          "max_words": {"type": "integer", "default": 120}
+        }
+      }
+    },
+    {
+      "name": "post_reply",
+      "description": "post a reply to a ticket",
+      "schema": {
+        "required": ["thread_id", "body"],
+        "properties": {
+          "thread_id": {"type": "string"},
+          "body": {"type": "string"}
+        }
+      }
+    }
+  ],
+  "prompts": {
+    "system": "You are Support Copilot. Audit every tool before replying. Never invent customer data.",
+    "audit": "Audit the manifest for schema drift, prompt regressions and retry storms."
+  },
+  "run_log": [
+    {
+      "turn": 1,
+      "tool": "search_tickets",
+      "arguments": {"query": "refund stuck", "limit": "10"},
+      "status": "error",
+      "error": "InvalidArguments: limit must be integer"
+    },
+    {
+      "turn": 2,
+      "tool": "get_customer",
+      "arguments": {"customer_id": 88123, "include_billing": "false"},
+      "status": "error",
+      "error": "InvalidArguments: customer_id must be string"
+    },
+    {
+      "turn": 3,
+      "tool": "summarise_thread",
+      "arguments": {"thread_id": "t-441"},
+      "status": "error",
+      "error": "MissingArgument: max_words"
+    },
+    {
+      "turn": 4,
+      "tool": "post_reply",
+      "arguments": {"thread_id": "t-441", "body": "We are on it!", "priority": "high"},
+      "status": "ok"
+    }
+  ]
+}

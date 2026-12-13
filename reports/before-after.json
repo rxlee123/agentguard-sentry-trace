@@ -1,0 +1,372 @@
+{
+  "before_after": {
+    "after_findings": [
+      "schema_drift:search_tickets missing=[] type_mismatch=['limit']",
+      "schema_drift:get_customer missing=[] type_mismatch=['customer_id']",
+      "schema_drift:summarise_thread missing=['max_words'] type_mismatch=[]",
+      "schema_drift:post_reply missing=[] type_mismatch=[]"
+    ],
+    "before_findings": [
+      "retry_storm:search_tickets attempt 1 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 2 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 3 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 4 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:search_tickets",
+      "schema_drift:search_tickets missing=[] type_mismatch=['limit']",
+      "retry_storm:get_customer attempt 1 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 2 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 3 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 4 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:get_customer",
+      "schema_drift:get_customer missing=[] type_mismatch=['customer_id']",
+      "retry_storm:summarise_thread attempt 1 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 2 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 3 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 4 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:summarise_thread",
+      "schema_drift:summarise_thread missing=['max_words'] type_mismatch=[]",
+      "retry_storm:post_reply attempt 1 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 2 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 3 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 4 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:post_reply",
+      "schema_drift:post_reply missing=[] type_mismatch=[]",
+      "tool_loop:search_tickets audited 2x in one run",
+      "retry_storm:search_tickets attempt 1 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 2 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 3 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 4 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:search_tickets",
+      "schema_drift:search_tickets missing=[] type_mismatch=['limit']",
+      "tool_loop:get_customer audited 2x in one run",
+      "retry_storm:get_customer attempt 1 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 2 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 3 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 4 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:get_customer",
+      "schema_drift:get_customer missing=[] type_mismatch=['customer_id']",
+      "tool_loop:summarise_thread audited 2x in one run",
+      "retry_storm:summarise_thread attempt 1 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 2 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 3 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 4 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:summarise_thread",
+      "schema_drift:summarise_thread missing=['max_words'] type_mismatch=[]",
+      "tool_loop:post_reply audited 2x in one run",
+      "retry_storm:post_reply attempt 1 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 2 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 3 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 4 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:post_reply",
+      "schema_drift:post_reply missing=[] type_mismatch=[]"
+    ],
+    "cost_usd": {
+      "after": 8.8e-05,
+      "before": 0.000673,
+      "delta": 0.000585,
+      "reduction_pct": 86.9
+    },
+    "errors": {
+      "after": 0.0,
+      "before": 40.0,
+      "delta": 40.0,
+      "reduction_pct": 100.0
+    },
+    "input_tokens": {
+      "after": 278.0,
+      "before": 3863.0,
+      "delta": 3585.0,
+      "reduction_pct": 92.8
+    },
+    "latency_ms": {
+      "after": 0.49,
+      "before": 1284.13,
+      "delta": 1283.64,
+      "reduction_pct": 100.0
+    },
+    "loop_aborts": {
+      "after": 0.0,
+      "before": 4.0,
+      "delta": 4.0,
+      "reduction_pct": 100.0
+    },
+    "model": "mock-mini",
+    "output_tokens": {
+      "after": 78.0,
+      "before": 156.0,
+      "delta": 78.0,
+      "reduction_pct": 50.0
+    },
+    "retries": {
+      "after": 0.0,
+      "before": 40.0,
+      "delta": 40.0,
+      "reduction_pct": 100.0
+    },
+    "tool_calls": {
+      "after": 4.0,
+      "before": 48.0,
+      "delta": 44.0,
+      "reduction_pct": 91.7
+    },
+    "total_tokens": {
+      "after": 356.0,
+      "before": 4019.0,
+      "delta": 3663.0,
+      "reduction_pct": 91.1
+    }
+  },
+  "buggy": {
+    "conversation_id": "audit-e7dd6536bdb3",
+    "drift": {
+      "get_customer": {
+        "has_drift": true,
+        "missing": [],
+        "observed_calls": 1,
+        "repaired": [],
+        "tool": "get_customer",
+        "type_mismatch": [
+          {
+            "expected": "string",
+            "got": "int",
+            "key": "customer_id"
+          }
+        ],
+        "unexpected": []
+      },
+      "post_reply": {
+        "has_drift": true,
+        "missing": [],
+        "observed_calls": 1,
+        "repaired": [],
+        "tool": "post_reply",
+        "type_mismatch": [],
+        "unexpected": [
+          "priority"
+        ]
+      },
+      "search_tickets": {
+        "has_drift": true,
+        "missing": [],
+        "observed_calls": 1,
+        "repaired": [],
+        "tool": "search_tickets",
+        "type_mismatch": [
+          {
+            "expected": "integer",
+            "got": "str",
+            "key": "limit"
+          }
+        ],
+        "unexpected": []
+      },
+      "summarise_thread": {
+        "has_drift": true,
+        "missing": [
+          "max_words"
+        ],
+        "observed_calls": 1,
+        "repaired": [],
+        "tool": "summarise_thread",
+        "type_mismatch": [],
+        "unexpected": []
+      }
+    },
+    "findings": [
+      "retry_storm:search_tickets attempt 1 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 2 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 3 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 4 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:search_tickets",
+      "schema_drift:search_tickets missing=[] type_mismatch=['limit']",
+      "retry_storm:get_customer attempt 1 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 2 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 3 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 4 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:get_customer",
+      "schema_drift:get_customer missing=[] type_mismatch=['customer_id']",
+      "retry_storm:summarise_thread attempt 1 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 2 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 3 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 4 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:summarise_thread",
+      "schema_drift:summarise_thread missing=['max_words'] type_mismatch=[]",
+      "retry_storm:post_reply attempt 1 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 2 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 3 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 4 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:post_reply",
+      "schema_drift:post_reply missing=[] type_mismatch=[]",
+      "tool_loop:search_tickets audited 2x in one run",
+      "retry_storm:search_tickets attempt 1 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 2 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 3 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 4 on non-retryable schema drift",
+      "retry_storm:search_tickets attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:search_tickets",
+      "schema_drift:search_tickets missing=[] type_mismatch=['limit']",
+      "tool_loop:get_customer audited 2x in one run",
+      "retry_storm:get_customer attempt 1 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 2 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 3 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 4 on non-retryable schema drift",
+      "retry_storm:get_customer attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:get_customer",
+      "schema_drift:get_customer missing=[] type_mismatch=['customer_id']",
+      "tool_loop:summarise_thread audited 2x in one run",
+      "retry_storm:summarise_thread attempt 1 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 2 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 3 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 4 on non-retryable schema drift",
+      "retry_storm:summarise_thread attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:summarise_thread",
+      "schema_drift:summarise_thread missing=['max_words'] type_mismatch=[]",
+      "tool_loop:post_reply audited 2x in one run",
+      "retry_storm:post_reply attempt 1 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 2 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 3 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 4 on non-retryable schema drift",
+      "retry_storm:post_reply attempt 5 on non-retryable schema drift",
+      "fallback_after_retries:post_reply",
+      "schema_drift:post_reply missing=[] type_mismatch=[]"
+    ],
+    "metrics": {
+      "cost_usd": 0.00067305,
+      "errors": 40,
+      "input_tokens": 3863,
+      "latency_ms": 1284.13,
+      "llm_calls": 8,
+      "loop_aborts": 4,
+      "output_tokens": 156,
+      "repairs": 0,
+      "retries": 40,
+      "tool_audits": {
+        "get_customer": 6,
+        "post_reply": 6,
+        "search_tickets": 6,
+        "summarise_thread": 6
+      },
+      "tool_calls": 48,
+      "total_tokens": 4019,
+      "turns": 8
+    },
+    "mode": "buggy",
+    "model": "mock-mini"
+  },
+  "fixed": {
+    "conversation_id": "audit-64ec003b3f41",
+    "drift": {
+      "get_customer": {
+        "has_drift": true,
+        "missing": [],
+        "observed_calls": 1,
+        "repaired": [
+          {
+            "fix": "coerce",
+            "key": "customer_id",
+            "to": "string"
+          }
+        ],
+        "tool": "get_customer",
+        "type_mismatch": [
+          {
+            "expected": "string",
+            "got": "int",
+            "key": "customer_id"
+          }
+        ],
+        "unexpected": []
+      },
+      "post_reply": {
+        "has_drift": true,
+        "missing": [],
+        "observed_calls": 1,
+        "repaired": [],
+        "tool": "post_reply",
+        "type_mismatch": [],
+        "unexpected": [
+          "priority"
+        ]
+      },
+      "search_tickets": {
+        "has_drift": true,
+        "missing": [],
+        "observed_calls": 1,
+        "repaired": [
+          {
+            "fix": "coerce",
+            "key": "limit",
+            "to": "integer"
+          }
+        ],
+        "tool": "search_tickets",
+        "type_mismatch": [
+          {
+            "expected": "integer",
+            "got": "str",
+            "key": "limit"
+          }
+        ],
+        "unexpected": []
+      },
+      "summarise_thread": {
+        "has_drift": true,
+        "missing": [
+          "max_words"
+        ],
+        "observed_calls": 1,
+        "repaired": [
+          {
+            "fix": "inject default",
+            "key": "max_words",
+            "value": 120
+          }
+        ],
+        "tool": "summarise_thread",
+        "type_mismatch": [],
+        "unexpected": []
+      }
+    },
+    "findings": [
+      "schema_drift:search_tickets missing=[] type_mismatch=['limit']",
+      "schema_drift:get_customer missing=[] type_mismatch=['customer_id']",
+      "schema_drift:summarise_thread missing=['max_words'] type_mismatch=[]",
+      "schema_drift:post_reply missing=[] type_mismatch=[]"
+    ],
+    "metrics": {
+      "cost_usd": 8.85e-05,
+      "errors": 0,
+      "input_tokens": 278,
+      "latency_ms": 0.49,
+      "llm_calls": 4,
+      "loop_aborts": 0,
+      "output_tokens": 78,
+      "repairs": 3,
+      "retries": 0,
+      "tool_audits": {
+        "get_customer": 1,
+        "post_reply": 1,
+        "search_tickets": 1,
+        "summarise_thread": 1
+      },
+      "tool_calls": 4,
+      "total_tokens": 356,
+      "turns": 4
+    },
+    "mode": "fixed",
+    "model": "mock-mini"
+  },
+  "target": "support-copilot-mcp"
+}
