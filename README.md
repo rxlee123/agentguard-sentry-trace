@@ -6,6 +6,10 @@ MIT-licensed, offline-first Python demo that audits an agent/tool manifest for s
 
 ## Before / after
 
+![AgentGuard before/after latency waterfall](assets/waterfall-comparison.png)
+
+Interactive GitHub Pages demo: https://rxlee123.github.io/agentguard-sentry-trace/
+
 | Metric | Buggy | Fixed |
 |---|---:|---:|
 | Retries | 40 | 0 |
