@@ -61,8 +61,16 @@ def init_sentry(
         "traces_sample_rate": traces_sample_rate,
         "environment": environment or os.environ.get("AGENTGUARD_ENV", "development"),
         "debug": debug,
-        "send_default_pii": False,
     }
+    try:
+        from sentry_sdk.consts import DEFAULT_OPTIONS
+
+        if "data_collection" in DEFAULT_OPTIONS:
+            kwargs["data_collection"] = {"user_info": False}
+        elif "send_default_pii" in DEFAULT_OPTIONS:
+            kwargs["send_default_pii"] = False
+    except Exception:
+        pass
     if transport is not None:
         kwargs["transport"] = transport
     if release or os.environ.get("SENTRY_RELEASE"):
